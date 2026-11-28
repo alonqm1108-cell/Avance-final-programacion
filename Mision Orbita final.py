@@ -34,16 +34,11 @@ RESULTADOS = ("El regreso fue un exito", "El regreso fue interrumpido","La tripu
 
 
 
-
-
 #Posicion de los recursos
 COMBUSTIBLE = 0
 OXIGENO = 1 
 ENERGIA = 2
 PROVISIONES = 3
-
-
-
 
 
 
@@ -86,7 +81,43 @@ def elegir_actividad():
 
     return actividad_elegida
 
-# Programa principal pegado al margen izquierdo
+
+
+
+def calcular_requeridos(dias_viaje, tripulantes):
+    req_combustible = dias_viaje * 8 * 2 + 10
+    req_oxigeno = dias_viaje * 2 * 2 * tripulantes + 5
+    req_energia = dias_viaje * 5 * 2 + 10
+    req_provisiones = dias_viaje * tripulantes * 2 + 3
+
+    return [req_combustible, req_oxigeno, req_energia, req_provisiones] 
+
+def autorizar_lanzamiento(disponibles, requeridos):
+    for i in range(len(RECURSOS)):
+        if disponibles[i] < requeridos[i]:
+            return False    
+    return True
+
+def mostrar_resumen(destino, actividad, tripulantes, disponibles, requeridos):
+    print("\n--- RESUMEN DE LA MISION ---")
+    print(f"Destino: {destino[0]}")
+    print(f"Actividad: {actividad[0]}")
+    print(f"Tripulantes: {tripulantes}")
+
+    for i in range(len(RECURSOS)):
+        print(f"{RECURSOS[i].capitalize()}: Disponibles: {disponibles[i]} | Requeridos: {requeridos[i]}")
+
+    margen = disponibles[COMBUSTIBLE] - requeridos[COMBUSTIBLE]
+    print("-" * 30)
+    print(f"margen de combustible adicional: {margen}")
+    print("-" * 30)
+
+
+
+
+
+    
+# Programa principal 
 if __name__ == "__main__":
     recursos_actuales = leer_recursos()
     print(f"Recursos iniciales: {recursos_actuales}")
@@ -97,10 +128,6 @@ if __name__ == "__main__":
     actividad_actual = elegir_actividad()
     print(f"Actividad seleccionada: {actividad_actual[0]}")
 
-def calcular_requeridos(dias_viaje, tripulantes):
-    req_combustible = dias_viaje * 8 * 2 + 10
-    req_oxigeno = dias_viaje * 2 * 2 * tripulantes + 5
-    req_energia = dias_viaje * 5 * 2 + 10
-    req_provisiones = dias_viaje * tripulantes * 2 + 3
 
-    return [req_combustible, req_oxigeno, req_energia, req_provisiones] 
+
+
